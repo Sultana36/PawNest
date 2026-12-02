@@ -1035,7 +1035,7 @@ run().catch(console.dir);
 
 
 app.get('/', (req, res) => {
-  res.send('Welcome to the Pet Haven server side');
+  res.send('Welcome to the Paw Nest server side');
 });
 
 app.listen(PORT, () => {
