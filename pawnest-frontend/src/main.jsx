@@ -1,4 +1,5 @@
 import { StrictMode } from 'react'
+import AdminRoute from './Components/AdminRoute';
 import { createRoot } from 'react-dom/client'
 import './index.css'
 
@@ -181,24 +182,24 @@ const router = createBrowserRouter([
 
       {
         path: '/dashboard/users',
-        element: <PrivateRoute>
+        element: <AdminRoute>
 
           <User></User>
-        </PrivateRoute>
+        </AdminRoute>
       },
       {
         path: '/dashboard/allpets',
-        element: <PrivateRoute>
+        element: <AdminRoute>
 
           <AllPets></AllPets>
-        </PrivateRoute>
+        </AdminRoute>
       },
       {
         path: '/dashboard/alldonations',
-        element: <PrivateRoute>
+        element: <AdminRoute>
 
           <AllDonations></AllDonations>
-        </PrivateRoute>
+        </AdminRoute>
       },
       {
         path: '/dashboard/addproduct',
@@ -214,35 +215,35 @@ const router = createBrowserRouter([
       },
       {
         path: '/dashboard/mngproducts',
-        element: <PrivateRoute>
+        element: <AdminRoute>
 
 
           <MngProducts></MngProducts>
-        </PrivateRoute> 
+        </AdminRoute> 
       },
       {
         path: '/dashboard/mngpets',
-        element: <PrivateRoute>
+        element: <AdminRoute>
           <MngPets></MngPets>
-        </PrivateRoute>
+        </AdminRoute>
       },
       {
         path: '/dashboard/mngdonations',
-        element: <PrivateRoute>
+        element: <AdminRoute>
           <MngDonations></MngDonations>
-        </PrivateRoute>
+        </AdminRoute>
       },
       {
         path: '/dashboard/orderhistory',
-        element: <PrivateRoute>
+        element: <AdminRoute>
           <OrderHistory></OrderHistory>
-        </PrivateRoute>
+        </AdminRoute>
       },
       {
         path: '/dashboard/donationhistory',
-        element: <PrivateRoute>
+        element: <AdminRoute>
           <DonationHistory></DonationHistory>
-        </PrivateRoute>
+        </AdminRoute>
       }
       
 

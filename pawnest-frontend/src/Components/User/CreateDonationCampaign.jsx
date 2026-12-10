@@ -2,7 +2,7 @@ import { useContext, useState } from "react";
 import { AuthContext } from "../Provider/AuthProvider";
 import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
-import { API_URL } from "../../api";
+import { API_URL, uploadImage } from "../../api";
 import { FiHeart } from "react-icons/fi";
 
 const CreateDonationCampaign = () => {
@@ -12,9 +12,8 @@ const CreateDonationCampaign = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const imgForm = new FormData(); imgForm.append('image', formData.petImage);
-      const imgRes = await axios.post(`https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_IMAGE_HOSTING_KEY}`, imgForm);
-      const campaignData = { petImage: imgRes.data.data.url, maxAmount: parseFloat(formData.maxAmount), petName: formData.petName, deadline: new Date(formData.deadline), description: formData.description, userEmail: user?.email, createdAt: new Date() };
+      const url = await uploadImage(formData.petImage);
+      const campaignData = { petImage: url, maxAmount: parseFloat(formData.maxAmount), petName: formData.petName, deadline: new Date(formData.deadline), description: formData.description, userEmail: user?.email, createdAt: new Date() };
       const res = await axios.post(`${API_URL}/donation-campaign`, campaignData);
       if (res.data.insertedId) {
         toast.success('Campaign Created! Awaiting Approval.');

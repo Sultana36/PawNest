@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router';
 import axios from 'axios';
 import Swal from 'sweetalert2';
-import { API_URL } from "../../api";
+import { API_URL, uploadImage } from "../../api";
 import { FiSave, FiArrowLeft } from "react-icons/fi";
 
 const UpdatePet = () => {
@@ -20,18 +20,13 @@ const UpdatePet = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     let updatedPet = { ...petData };
-    if (imageFile) {
-        // Upload to ImgBB first instead of Base64 for cleaner DB
-        const formData = new FormData(); formData.append('image', imageFile);
-        const imgRes = await axios.post(`https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_IMAGE_HOSTING_KEY}`, formData);
-        updatedPet.image = imgRes.data.data.url;
-    }
 
     try {
+      if (imageFile) updatedPet.image = await uploadImage(imageFile);
       await axios.patch(`${API_URL}/pet-list/${id}`, updatedPet);
       Swal.fire({ title: 'Success!', text: 'Pet updated successfully!', icon: 'success', background: "#f5ebdd", confirmButtonColor: "#6f4e37" });
       navigate('/dashboard/myaddedpets');
-    } catch (err) { console.error(err); }
+    } catch (err) { Swal.fire('Error', err.response?.data?.message || 'Update failed', 'error'); }
   };
 
   if (!petData) return <div className="p-20 text-center font-display text-espresso">Loading...</div>;

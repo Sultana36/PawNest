@@ -15,27 +15,13 @@ const DonationDetails = () => {
   const [loading, setLoading] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [donationAmount, setDonationAmount] = useState("");
-  const [users, setUsers] = useState([]);
-  const [creator, setCreator] = useState(null);
+  const creator = campaign?.creator;
 
   useEffect(() => {
     axios.get(`${API_URL}/donation-campaign/${id}`)
       .then(res => setCampaign(res.data))
       .catch(err => console.error("Error fetching campaign details:", err));
   }, [id]);
-
-  useEffect(() => {
-    axios.get(`${API_URL}/users`)
-      .then(res => setUsers(res.data))
-      .catch(err => console.error(err));
-  }, []);
-
-  useEffect(() => {
-    if (campaign && users.length > 0) {
-      const matchedUser = users.find(u => u.email === campaign.userEmail);
-      setCreator(matchedUser || null);
-    }
-  }, [campaign, users]);
 
   const handleDonate = async (e) => {
     e.preventDefault();
@@ -57,17 +43,7 @@ const DonationDetails = () => {
       return;
     }
 
-    const donor = users.find(u => u.email === user?.email);
-
-    const payload = {
-      amount: newDonation,
-      name: user?.displayName || "Anonymous Donor",
-      email: user?.email || "donor@gmail.com",
-      phone: donor?.phone || "01700000000",
-      campaignId: campaign._id,
-      petImage: campaign.petImage,
-      petName: campaign.petName
-    };
+    const payload = { amount: newDonation, campaignId: campaign._id };
 
     try {
       setLoading(true);
@@ -83,7 +59,7 @@ const DonationDetails = () => {
       }
     } catch (err) {
       console.error("Error calling /api/payment:", err.response?.data || err.message);
-      alert("Failed to initiate payment.");
+      alert(err.response?.data?.message || "Failed to initiate payment.");
     } finally {
       setLoading(false);
     }

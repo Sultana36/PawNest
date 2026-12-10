@@ -25,19 +25,7 @@ const PetDetails = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const adoptionData = {
-      petName: pet.name,
-      petImage: pet.image,
-      petAge: pet.age,
-      petCategory: pet.category,
-      petLocation: pet.location,
-      PetDescription: pet.description,
-      adopterName: user.displayName,
-      adopterEmail: user.email,
-      ownerEmail: pet.userEmail,
-      phone,
-      address,
-    };
+    const adoptionData = { petId: pet._id, phone, address };
 
     axios.post(`${API_URL}/adopt`, adoptionData)
       .then(() => {
@@ -49,7 +37,7 @@ const PetDetails = () => {
         setPhone("");
         setAddress("");
       })
-      .catch((err) => console.error("Adoption submission failed:", err));
+      .catch((err) => toast.error(err.response?.data?.message || "Adoption request failed", { position: 'top-center' }));
   };
 
   if (!pet) return <div className="p-20 text-center font-display text-2xl text-espresso">Loading companion details...</div>;

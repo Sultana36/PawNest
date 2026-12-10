@@ -2,7 +2,7 @@ import { useContext, useState } from "react";
 import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
 import { AuthContext } from "../Provider/AuthProvider";
-import { API_URL } from "../../api";
+import { API_URL, uploadImage } from "../../api";
 import { FiPackage } from "react-icons/fi";
 
 const Addproduct = () => {
@@ -13,9 +13,8 @@ const Addproduct = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const imageData = new FormData(); imageData.append("image", image);
-      const imgRes = await axios.post(`https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_IMAGE_HOSTING_KEY}`, imageData);
-      const productData = { ...product, image: imgRes.data.data.display_url, adderName: user.displayName, adderEmail: user.email };
+      const url = await uploadImage(image);
+      const productData = { ...product, image: url, adderName: user.displayName, adderEmail: user.email };
       const res = await axios.post(`${API_URL}/products`, productData);
       if (res.data.insertedId) {
         toast.success("Product listed for approval!");

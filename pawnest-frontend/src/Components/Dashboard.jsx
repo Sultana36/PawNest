@@ -1,5 +1,4 @@
-import axios from "axios";
-import { useContext, useEffect, useState } from "react";
+import { useContext } from "react";
 import { NavLink, Outlet } from "react-router";
 import { AuthContext } from "./Provider/AuthProvider";
 import { IoMdAdd } from "react-icons/io";
@@ -11,26 +10,11 @@ import { BiDonateHeart } from "react-icons/bi";
 import { MdManageAccounts, MdHistory } from "react-icons/md";
 import { SiNginxproxymanager } from "react-icons/si";
 import { RiProductHuntFill } from "react-icons/ri";
-import { API_URL } from "../api";
+import useRole from "./useRole";
 
 const Dashboard = () => {
   const { user } = useContext(AuthContext);
-  const [currentUserRole, setCurrentUserRole] = useState('');
-
-  useEffect(() => {
-    if (user?.email) {
-      axios.get(`${API_URL}/users`)
-        .then((res) => {
-          const loggedInUser = res.data.find((u) => u.email === user.email);
-          if (loggedInUser) {
-            setCurrentUserRole(loggedInUser.role);
-          }
-        })
-        .catch((error) => {
-          console.error('Error fetching users:', error);
-        });
-    }
-  }, [user?.email]);
+  const { role: currentUserRole } = useRole();
 
   const navLinkClass = ({ isActive }) =>
     isActive

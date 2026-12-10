@@ -2,7 +2,7 @@ import { useState, useContext } from 'react';
 import axios from 'axios';
 import { AuthContext } from '../Provider/AuthProvider';
 import { toast, ToastContainer } from 'react-toastify';
-import { API_URL } from "../../api";
+import { API_URL, uploadImage } from "../../api";
 import { FiUploadCloud } from "react-icons/fi";
 import 'react-toastify/dist/ReactToastify.css';
 
@@ -19,15 +19,13 @@ const Addpet = () => {
 
   const handleImageChange = async (e) => {
     const file = e.target.files[0];
-    const formData = new FormData();
-    formData.append('image', file);
-    const imgbbApiKey = import.meta.env.VITE_IMAGE_HOSTING_KEY;
+    if (!file) return;
     try {
       setUploading(true);
-      const res = await axios.post(`https://api.imgbb.com/1/upload?key=${imgbbApiKey}`, formData);
-      setPetData({ ...petData, image: res.data.data.url });
+      const url = await uploadImage(file);
+      setPetData({ ...petData, image: url });
       toast.success("Image Ready!");
-    } catch (err) { toast.error("Upload failed"); } finally { setUploading(false); }
+    } catch (err) { toast.error(err.response?.data?.message || "Upload failed"); } finally { setUploading(false); }
   };
 
   const handleSubmit = async (e) => {
